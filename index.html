@@ -57,7 +57,6 @@
 
     <!-- INTRODUCTION -->
     <section class="content-section section-shell" id="introduction">
-      <div class="section-index">01 / INTRODUCTION</div>
       <div class="intro-layout">
         <div>
           <p class="eyebrow">NICE TO MEET YOU</p>
@@ -74,7 +73,6 @@
     <!-- INTERESTS -->
     <section class="content-section interest-section" id="interest">
       <div class="section-shell">
-        <div class="section-index">02 / MY INTERESTS</div>
         <div class="section-heading">
           <div>
             <p class="eyebrow">THINGS I ENJOY</p>
@@ -154,7 +152,6 @@
 
     <!-- FAVORITE WEBSITES -->
     <section class="content-section section-shell" id="favorites">
-      <div class="section-index">03 / FAVORITE WEBSITES</div>
       <div class="section-heading">
         <div>
           <p class="eyebrow">MY LITTLE INTERNET PICKS</p>
@@ -184,7 +181,6 @@
     <!-- CONTACT -->
     <section class="contact-section" id="contact">
       <div class="section-shell contact-inner">
-        <div class="section-index">04 / CONTACT ME</div>
         <p class="eyebrow">LET'S CONNECT</p>
         <h2>Have something<br>to <em>share?</em></h2>
         <p class="contact-copy">I'd love to connect, exchange ideas, or hear about something interesting. Find me on my favorite platforms.</p>
@@ -205,7 +201,6 @@
   </footer>
 
   <script>
-    // Photo card stack: drag / swipe, arrow buttons, or keyboard. Loops 5 → 1.
     (() => {
       const deck = document.getElementById("photoDeck");
       const cards = Array.from(deck.querySelectorAll(".photo-card"));
@@ -226,13 +221,11 @@
           String(current + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0");
       }
 
-      // direction: 1 = next photo, -1 = previous photo
       function go(direction) {
         if (busy) return;
         busy = true;
 
         if (direction === 1) {
-          // top card flies off to the left, then goes to the back of the stack
           const top = cards[current];
           top.style.removeProperty("transform");
           top.style.removeProperty("transition");
@@ -245,13 +238,12 @@
             busy = false;
           }, DURATION);
         } else {
-          // previous card flies back in from the left onto the top
           const index = (current - 1 + total) % total;
           const incoming = cards[index];
           incoming.style.transition = "none";
           incoming.style.setProperty("--fly", -1);
           incoming.classList.add("fly-out");
-          void incoming.offsetWidth; // force reflow so the start position is applied
+          void incoming.offsetWidth;
           incoming.style.removeProperty("transition");
           incoming.classList.remove("fly-out");
           current = index;
